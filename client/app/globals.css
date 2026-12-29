@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f6f4;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #fafafa;
+  --secondary: #f2f2ef;
+  --secondary-foreground: #18181b;
+  --muted: #f2f2ef;
+  --muted-foreground: #71717a;
+  --accent: #f2f2ef;
+  --accent-foreground: #09090b;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --success: #059669;
+  --warning: #d97706;
+  --border: #e6e6e1;
+  --border-strong: #d4d4cd;
+  --input: #e2e2dc;
+  --ring: #09090b;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #09090b;
+  color: #ecfdf5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural grid textures */
+.bg-ledger-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-ledger-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #efefec 25%, #e5e5e0 50%, #efefec 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: #efefec;
+  }
+}
+
+/*
+ * Radix UI transition keyframes.
+ * Note: Tailwind v4 sets `-translate-x-1/2 -translate-y-1/2` via the standalone
+ * CSS `translate` property, so keyframes MUST NOT include `translate(-50%, -50%)`
+ * inside `transform` (which would double the offset during animation).
+ */
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dialog-zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+}
+
+@keyframes sheet-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheet-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popover-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+}
+
+.radix-overlay[data-state="open"] {
+  animation: overlay-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.radix-overlay[data-state="closed"] {
+  animation: overlay-fade-out 130ms ease-out;
+}
+
+.radix-dialog[data-state="open"] {
+  animation: dialog-zoom-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.radix-dialog[data-state="closed"] {
+  animation: dialog-zoom-out 130ms ease-in;
+}
+
+.radix-sheet-right[data-state="open"] {
+  animation: sheet-slide-in-right 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.radix-sheet-right[data-state="closed"] {
+  animation: sheet-slide-out-right 170ms ease-in;
+}
+
+.radix-sheet-left[data-state="open"] {
+  animation: sheet-slide-in-left 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.radix-sheet-left[data-state="closed"] {
+  animation: sheet-slide-out-left 170ms ease-in;
+}
+
+.radix-popover[data-state="open"] {
+  animation: popover-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.radix-popover[data-state="closed"] {
+  animation: popover-out 100ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radix-overlay,
+  .radix-dialog,
+  .radix-sheet-right,
+  .radix-sheet-left,
+  .radix-popover {
+    animation: none !important;
+  }
+}
+
+/* Minimalist scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4cd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
